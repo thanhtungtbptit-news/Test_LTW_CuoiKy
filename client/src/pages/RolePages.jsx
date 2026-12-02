@@ -75,7 +75,9 @@ export const ManageRoomsPage = () => {
   const [contracts, setContracts] = useState([]);
   const [tenants, setTenants] = useState([]);
   const [form, setForm] = useState({ roomId: '', tenantId: '', startDate: '2026-11-01', endDate: '2027-11-01', deposit: 3000000, monthlyRent: 3000000 });
+  const [tenantForm, setTenantForm] = useState({ fullName: '', email: '', phone: '', password: '123456' });
   const [msg, setMsg] = useState('');
+
 
   const loadData = async () => {
     const [rRes, cRes, tRes] = await Promise.all([
@@ -109,6 +111,8 @@ export const ManageRoomsPage = () => {
   return (
     <div className="space-y-6 text-slate-800">
       {msg && <div className="bg-blue-50 border border-blue-200 text-blue-800 p-2.5 rounded text-sm">{msg}</div>}
+
+      
       <div className="bg-white border border-slate-200 p-4 rounded">
         <h2 className="font-bold mb-3">Tạo Hợp đồng mới (Chỉ áp dụng cho phòng Trống)</h2>
         <form onSubmit={handleCreateContract} className="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm items-end">
