@@ -92,6 +92,18 @@ export const ManageRoomsPage = () => {
 
   useEffect(() => { loadData(); }, []);
 
+  const handleCreateTenant = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(`${API}/auth/register`, tenantForm);
+      setMsg(`Đã thêm người thuê mới: ${tenantForm.fullName} (Mật khẩu: ${tenantForm.password})`);
+      setTenantForm({ fullName: '', email: '', phone: '', password: '123456' });
+      loadData();
+    } catch (err) {
+      alert(err.response?.data?.message || 'Lỗi thêm người thuê mới');
+    }
+  };
+
   const handleCreateContract = async (e) => {
     e.preventDefault();
     try {
@@ -112,6 +124,31 @@ export const ManageRoomsPage = () => {
     <div className="space-y-6 text-slate-800">
       {msg && <div className="bg-blue-50 border border-blue-200 text-blue-800 p-2.5 rounded text-sm">{msg}</div>}
 
+      <div className="bg-white border border-slate-200 p-4 rounded">
+        <h2 className="font-bold mb-3">Thêm hồ sơ Người thuê mới (Tạo tài khoản đăng nhập)</h2>
+        <form onSubmit={handleCreateTenant} className="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm items-end">
+          <div>
+            <label className="block text-xs mb-1">Họ và tên *</label>
+            <input required placeholder="VD: Nguyễn Minh Tâm" value={tenantForm.fullName} onChange={(e) => setTenantForm({ ...tenantForm, fullName: e.target.value })} className="w-full border p-1.5 rounded" />
+          </div>
+          <div>
+            <label className="block text-xs mb-1">Email đăng nhập *</label>
+            <input type="email" required placeholder="tam.nguyen@gmail.com" value={tenantForm.email} onChange={(e) => setTenantForm({ ...tenantForm, email: e.target.value })} className="w-full border p-1.5 rounded" />
+          </div>
+          <div>
+            <label className="block text-xs mb-1">Số điện thoại *</label>
+            <input required placeholder="0912xxxxxx" value={tenantForm.phone} onChange={(e) => setTenantForm({ ...tenantForm, phone: e.target.value })} className="w-full border p-1.5 rounded" />
+          </div>
+          <div>
+            <label className="block text-xs mb-1">Mật khẩu cấp *</label>
+            <input required value={tenantForm.password} onChange={(e) => setTenantForm({ ...tenantForm, password: e.target.value })} className="w-full border p-1.5 rounded" />
+          </div>
+          <button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 px-3 rounded font-medium">
+            + Thêm người thuê
+          </button>
+        </form>
+      </div>
+      
       
       <div className="bg-white border border-slate-200 p-4 rounded">
         <h2 className="font-bold mb-3">Tạo Hợp đồng mới (Chỉ áp dụng cho phòng Trống)</h2>
