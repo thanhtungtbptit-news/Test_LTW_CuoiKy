@@ -14,7 +14,7 @@ import repairRoutes from './src/routes/repair.routes.js';
 
 
 import Hostel from './src/models/Hostel.model.js';
-import User from './src/models/User.model.js';
+import { getTenants } from './src/controllers/user.controller.js';
 
 dotenv.config();
 connectDB();
@@ -38,12 +38,7 @@ app.get('/api/users/tenants', verifyToken, requireRole('landlord'), async (req, 
   } catch (err) { next(err); }
 });
 
-app.get('/api/hostels', async (req, res, next) => {
-  try {
-    const hostels = await Hostel.find();
-    res.status(200).json({ data: hostels });
-  } catch (err) { next(err); }
-});
+app.get('/api/users/tenants', verifyToken, requireRole('landlord'), getTenants);
 
 // Middleware xử lý lỗi tập trung
 app.use(errorHandler);
